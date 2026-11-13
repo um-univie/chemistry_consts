@@ -34,7 +34,7 @@ use chemistry_consts::*;
 
 assert_eq!(6u8.atomic_symbol(), Some("C"));
 assert_eq!(6u8.monoisotopic_mass(), Some(12.0));
-assert_eq!(8u8.electronegativity(), Some(350));      // Pauling, scaled by 100
+assert_eq!(8u8.electronegativity(), Some(344));      // Pauling, scaled by 100
 assert_eq!(17u8.covalent_radius(), Some(1.02));      // angstroms
 ```
 
@@ -68,7 +68,7 @@ wrong is quiet rather than loud, so they are worth stating plainly.
 Not the lightest one. For 39 elements those differ, sometimes by a lot: helium's
 lightest isotope is helium-3, which is 0.0001% of natural helium. This is the
 number you want for an exact mass; use `STANDARD_ATOMIC_WEIGHTS` if you want an
-average mass. The array is derived from `ISOTOPES` at compile time rather than
+average mass. The array is derived from `ISOTOPE_TABLE` at compile time rather than
 maintained separately, so the two cannot disagree.
 
 For the 34 elements with no stable isotope the entry is the IUPAC conventional
@@ -80,13 +80,22 @@ to be most of, while `monoisotopic_mass()` still answers:
 use chemistry_consts::*;
 
 assert_eq!(43u8.most_abundant_isotope(), None);            // technetium
-assert_eq!(43u8.monoisotopic_mass(), Some(97.907216));     // Tc-98
+assert_eq!(43u8.monoisotopic_mass(), Some(97.9072124));    // Tc-98
 ```
 
-**`ISOTOPES` is ordered by decreasing abundance and holds at most four per
-element.** Entry 0 is therefore the most abundant one, which is what everything
-else reads. A dozen elements have more than four natural isotopes and are cut
-off, so the abundances of e.g. xenon do not add up to 1.
+**Every element's natural isotopes are listed, ordered by decreasing
+abundance.** The first is therefore the most abundant one, which is what
+everything else reads, and an element's abundances add up to 1. They sit in one
+flat `ISOTOPE_TABLE` with an `ISOTOPE_OFFSETS` entry per element; read them with
+`isotopes_of` or the `isotopes()` iterator:
+
+```rust
+use chemistry_consts::*;
+
+assert_eq!(isotopes_of(50).len(), 10);                     // tin
+assert_eq!(isotopes_of(34)[0].mass_number, 80);            // selenium-80
+assert_eq!(34u8.isotopes().unwrap().count(), 6);
+```
 
 **`ELECTRONEGATIVITIES_PAULING` and `_ALLEN` are scaled by 100** and stored as
 `u16`, so oxygen is `350` and not `3.50`. Integers compare and sort exactly,
@@ -106,6 +115,8 @@ use chemistry_consts::*;
 let _ = GAS_CONSTANT_J_PER_MOL_K;   // 8.314462618153240
 let _ = AVOGADRO_PER_MOL;           // 6.02214076e23
 let _ = HARTREE_KJ_PER_MOL;         // 2625.4996394798254
+let _ = HARTREE_KCAL_PER_MOL;       // 627.5094740631
+let _ = ELECTRON_VOLT_KCAL_PER_MOL; // 23.060547830619
 let _ = BOHR_RADIUS_M;              // 5.29177210903e-11
 ```
 
@@ -114,7 +125,9 @@ gas constant, molar volume), the atomic set (Hartree, Bohr radius, particle
 masses in both kg and amu, fine structure, Rydberg), the fundamental set
 (Planck, c, vacuum permittivity and permeability, elementary charge, Faraday),
 and the everyday conversions (calorie, atmosphere, zero Celsius, angstrom).
-Values from NIST CODATA.
+The molar energy units a potential-energy surface is quoted in (Hartree and
+electron-volt in kJ/mol and kcal/mol) are derived from those, so they agree
+with each other to the last digit. Values from NIST CODATA.
 
 ## Symbols are case-insensitive
 
@@ -204,6 +217,15 @@ proton count, and the two mass tables name the same nuclide for each element.
 That is deliberate. A reference crate cannot be tested by re-typing its own
 numbers; what it can be tested for is self-consistency, and each of the three
 bugs fixed in 0.3.0 is caught by one of these.
+
+## 0.4.0 changes the isotope table
+
+`ISOTOPES` held at most four isotopes per element, which cut off 27 elements
+from selenium and tin to mercury, platinum and xenon. It is replaced by
+`ISOTOPE_TABLE` and `ISOTOPE_OFFSETS`, with every natural isotope from NIST,
+and `isotopes_of(z)` returns an element's as a slice. `Isotope` gains its
+`mass_number`, and `IsotopeIter::new` takes a slice. Code that only iterates
+`isotopes()` does not change, but now sees every isotope.
 
 ## 0.3.0 changes values
 

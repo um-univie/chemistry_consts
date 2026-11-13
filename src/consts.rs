@@ -1,13 +1,14 @@
-// Physical constants TODO: Add sources
+// Physical constants, CODATA 2018. The ones CODATA defines as products of
+// exact constants are computed from them here rather than typed in.
 // <https://www.physics.nist.gov/cgi-bin/cuu/Value?eshbar|search_for=elecmag_in!>
 // Physicochemical constants
 // <https://www.physics.nist.gov/cgi-bin/cuu/Value?na|search_for=physchem_in!>
 pub const AVOGADRO_PER_MOL: f64 = 6.022_140_76e23; // mol^-1
 pub const BOLTZMANN_J_PER_K: f64 = 1.380_649e-23; // J K^-1
 pub const GAS_CONSTANT_J_PER_MOL_K: f64 = 8.314_462_618_153_24; // J K^-1 mol^-1
-pub const MOLAR_VOLUME_M3_PER_MOL: f64 = 22.413_969_9e-3; // m^3 mol^-1 (ideal gas at 0°C and 1 atm)
+pub const MOLAR_VOLUME_M3_PER_MOL: f64 = GAS_CONSTANT_J_PER_MOL_K * ZERO_CELSIUS_K / ATMOSPHERE_PA; // m^3 mol^-1 (ideal gas at 0°C and 1 atm)
 pub const MOLAR_MASS_KG_PER_MOL: f64 = 0.999_999_999_65e-3; // kg mol^-1
-pub const MOLAR_PLANCK_J_S_PER_MOL: f64 = 3.990_312_71e-10; // J s mol^-1
+pub const MOLAR_PLANCK_J_S_PER_MOL: f64 = AVOGADRO_PER_MOL * PLANCK_J_S; // J s mol^-1
 pub const AMU_KG: f64 = 1.660_539_066_60e-27; // kg
 
 // Atomic constants
@@ -48,137 +49,141 @@ pub const ATMOSPHERE_PA: f64 = 101_325.0; // Pa
 pub const ZERO_CELSIUS_K: f64 = 273.15; // K
 pub const ANGSTROM_M: f64 = 1e-10; // m
 pub const STEFAN_BOLTZMANN_W_PER_M2_K4: f64 = 5.670_374_419e-8; // W m^-2 K^-4
-pub const NUCLEAR_MAGNETON_J_PER_T: f64 = 5.050_783_746e-27; // J T^-1
+pub const NUCLEAR_MAGNETON_J_PER_T: f64 = 5.050_783_746_1e-27; // J T^-1
 pub const HARTREE_KJ_PER_MOL: f64 = HARTREE_J * AVOGADRO_PER_MOL * 1e-3; // kJ mol^-1
+pub const HARTREE_KCAL_PER_MOL: f64 = HARTREE_KJ_PER_MOL / CALORIE_J; // kcal mol^-1
+pub const ELECTRON_VOLT_KJ_PER_MOL: f64 = ELECTRON_VOLT_J * AVOGADRO_PER_MOL * 1e-3; // kJ mol^-1
+pub const ELECTRON_VOLT_KCAL_PER_MOL: f64 = ELECTRON_VOLT_KJ_PER_MOL / CALORIE_J; // kcal mol^-1
 
 // The values are taken from: <https:// physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=&isotype=some
 // The padding is necessary to make the array index match the atomic number
 // Some elements are not stable and therefore do not have a standard atomic weight
 pub const STANDARD_ATOMIC_WEIGHTS: [Option<f64>; 119] = [
-    None,                     // Dummy value
-    Some(1.007975),           // H
-    Some(4.002602),           // He
-    Some(6.967499999999999),  // Li
-    Some(9.0121831),          // Be
-    Some(10.8135),            // B
-    Some(12.0106),            // C
-    Some(14.006855),          // N
-    Some(15.9994),            // O
-    Some(18.998403163),       // F
-    Some(20.1797),            // Ne
-    Some(22.98976928),        // Na
-    Some(24.3055),            // Mg
-    Some(26.9815385),         // Al
-    Some(28.085),             // Si
-    Some(30.973761998),       // P
-    Some(32.067499999999995), // S
-    Some(35.451499999999996), // Cl
-    Some(39.948),             // Ar
-    Some(39.0983),            // K
-    Some(40.078),             // Ca
-    Some(44.955908),          // Sc
-    Some(47.867),             // Ti
-    Some(50.9415),            // V
-    Some(51.9961),            // Cr
-    Some(54.938044),          // Mn
-    Some(55.845),             // Fe
-    Some(58.933194),          // Co
-    Some(58.6934),            // Ni
-    Some(63.546),             // Cu
-    Some(65.38),              // Zn
-    Some(69.723),             // Ga
-    Some(72.63),              // Ge
-    Some(74.921595),          // As
-    Some(78.971),             // Se
-    Some(79.904),             // Br
-    Some(83.798),             // Kr
-    Some(85.4678),            // Rb
-    Some(87.62),              // Sr
-    Some(88.90584),           // Y
-    Some(91.224),             // Zr
-    Some(92.90637),           // Nb
-    Some(95.95),              // Mo
-    Some(98.0),               // Tc
-    Some(101.07),             // Ru
-    Some(102.9055),           // Rh
-    Some(106.42),             // Pd
-    Some(107.8682),           // Ag
-    Some(112.414),            // Cd
-    Some(114.818),            // In
-    Some(118.71),             // Sn
-    Some(121.76),             // Sb
-    Some(127.6),              // Te
-    Some(126.90447),          // I
-    Some(131.293),            // Xe
-    Some(132.90545196),       // Cs
-    Some(137.327),            // Ba
-    Some(138.90547),          // La
-    Some(140.116),            // Ce
-    Some(140.90766),          // Pr
-    Some(144.242),            // Nd
-    Some(145.0),              // Pm
-    Some(150.36),             // Sm
-    Some(151.964),            // Eu
-    Some(157.25),             // Gd
-    Some(158.92535),          // Tb
-    Some(162.5),              // Dy
-    Some(164.93033),          // Ho
-    Some(167.259),            // Er
-    Some(168.93422),          // Tm
-    Some(173.054),            // Yb
-    Some(174.9668),           // Lu
-    Some(178.49),             // Hf
-    Some(180.94788),          // Ta
-    Some(183.84),             // W
-    Some(186.207),            // Re
-    Some(190.23),             // Os
-    Some(192.217),            // Ir
-    Some(195.084),            // Pt
-    Some(196.966569),         // Au
-    Some(200.592),            // Hg
-    Some(204.3835),           // Tl
-    Some(207.2),              // Pb
-    Some(208.9804),           // Bi
-    Some(209.0),              // Po
-    Some(210.0),              // At
-    Some(222.0),              // Rn
-    Some(223.0),              // Fr
-    Some(226.0),              // Ra
-    Some(227.0),              // Ac
-    Some(232.0377),           // Th
-    Some(231.03588),          // Pa
-    Some(238.02891),          // U
-    Some(237.0),              // Np
-    Some(244.0),              // Pu
-    None,                     // Am
-    None,                     // Cm
-    None,                     // Bk
-    None,                     // Cf
-    None,                     // Es
-    None,                     // Fm
-    None,                     // Md
-    None,                     // No
-    None,                     // Lr
-    None,                     // Rf
-    None,                     // Db
-    None,                     // Sg
-    None,                     // Bh
-    None,                     // Hs
-    None,                     // Mt
-    None,                     // Ds
-    None,                     // Rg
-    None,                     // Cn
-    None,                     // Nh
-    None,                     // Fl
-    None,                     // Mc
-    None,                     // Lv
-    None,                     // Ts
-    None,                     // Og
+    None,               // Dummy value
+    Some(1.007975),     // H
+    Some(4.002602),     // He
+    Some(6.9675),       // Li
+    Some(9.0121831),    // Be
+    Some(10.8135),      // B
+    Some(12.0106),      // C
+    Some(14.006855),    // N
+    Some(15.9994),      // O
+    Some(18.998403163), // F
+    Some(20.1797),      // Ne
+    Some(22.98976928),  // Na
+    Some(24.3055),      // Mg
+    Some(26.9815385),   // Al
+    Some(28.085),       // Si
+    Some(30.973761998), // P
+    Some(32.0675),      // S
+    Some(35.4515),      // Cl
+    Some(39.948),       // Ar
+    Some(39.0983),      // K
+    Some(40.078),       // Ca
+    Some(44.955908),    // Sc
+    Some(47.867),       // Ti
+    Some(50.9415),      // V
+    Some(51.9961),      // Cr
+    Some(54.938044),    // Mn
+    Some(55.845),       // Fe
+    Some(58.933194),    // Co
+    Some(58.6934),      // Ni
+    Some(63.546),       // Cu
+    Some(65.38),        // Zn
+    Some(69.723),       // Ga
+    Some(72.63),        // Ge
+    Some(74.921595),    // As
+    Some(78.971),       // Se
+    Some(79.904),       // Br
+    Some(83.798),       // Kr
+    Some(85.4678),      // Rb
+    Some(87.62),        // Sr
+    Some(88.90584),     // Y
+    Some(91.224),       // Zr
+    Some(92.90637),     // Nb
+    Some(95.95),        // Mo
+    Some(98.0),         // Tc
+    Some(101.07),       // Ru
+    Some(102.9055),     // Rh
+    Some(106.42),       // Pd
+    Some(107.8682),     // Ag
+    Some(112.414),      // Cd
+    Some(114.818),      // In
+    Some(118.71),       // Sn
+    Some(121.76),       // Sb
+    Some(127.6),        // Te
+    Some(126.90447),    // I
+    Some(131.293),      // Xe
+    Some(132.90545196), // Cs
+    Some(137.327),      // Ba
+    Some(138.90547),    // La
+    Some(140.116),      // Ce
+    Some(140.90766),    // Pr
+    Some(144.242),      // Nd
+    Some(145.0),        // Pm
+    Some(150.36),       // Sm
+    Some(151.964),      // Eu
+    Some(157.25),       // Gd
+    Some(158.92535),    // Tb
+    Some(162.5),        // Dy
+    Some(164.93033),    // Ho
+    Some(167.259),      // Er
+    Some(168.93422),    // Tm
+    Some(173.054),      // Yb
+    Some(174.9668),     // Lu
+    Some(178.49),       // Hf
+    Some(180.94788),    // Ta
+    Some(183.84),       // W
+    Some(186.207),      // Re
+    Some(190.23),       // Os
+    Some(192.217),      // Ir
+    Some(195.084),      // Pt
+    Some(196.966569),   // Au
+    Some(200.592),      // Hg
+    Some(204.3835),     // Tl
+    Some(207.2),        // Pb
+    Some(208.9804),     // Bi
+    Some(209.0),        // Po
+    Some(210.0),        // At
+    Some(222.0),        // Rn
+    Some(223.0),        // Fr
+    Some(226.0),        // Ra
+    Some(227.0),        // Ac
+    Some(232.0377),     // Th
+    Some(231.03588),    // Pa
+    Some(238.02891),    // U
+    Some(237.0),        // Np
+    Some(244.0),        // Pu
+    None,               // Am
+    None,               // Cm
+    None,               // Bk
+    None,               // Cf
+    None,               // Es
+    None,               // Fm
+    None,               // Md
+    None,               // No
+    None,               // Lr
+    None,               // Rf
+    None,               // Db
+    None,               // Sg
+    None,               // Bh
+    None,               // Hs
+    None,               // Mt
+    None,               // Ds
+    None,               // Rg
+    None,               // Cn
+    None,               // Nh
+    None,               // Fl
+    None,               // Mc
+    None,               // Lv
+    None,               // Ts
+    None,               // Og
 ];
 
 // This array represent the covalent radii of the elements in angstroms (Å) only single bond radii are used as they are the largest and therefore most restrictive
-// The values up to CM are taken from: <https:// doi.org/10.1002/chem.200800987>
-// The values from CF to OG are taken from: <https:// en.wikipedia.org/wiki/Atomic_radii_of_the_elements_(data_page)>
+// The values up to Cm are Cordero et al., Dalton Trans. 2008, 2832: <https://doi.org/10.1039/b801115j>
+// (sp3 carbon, low-spin Mn, Fe and Co). From Bk on they are Pyykkö & Atsumi's single-bond radii,
+// Chem. Eur. J. 2009, 15, 186: <https://doi.org/10.1002/chem.200800987>
 pub const COVALENT_RADII: [f64; 119] = [
     0.0,  // Dummy value
     0.31, // H
@@ -251,8 +256,8 @@ pub const COVALENT_RADII: [f64; 119] = [
     1.89, // ER
     1.90, // TM
     1.87, // YB
-    1.75, // LU
-    1.87, // HF
+    1.87, // LU
+    1.75, // HF
     1.70, // TA
     1.62, // W
     1.51, // RE
@@ -271,13 +276,13 @@ pub const COVALENT_RADII: [f64; 119] = [
     2.21, // RA
     2.15, // AC
     2.06, // TH
-    2.05, // PA
+    2.00, // PA
     1.96, // U
     1.90, // NP
     1.87, // PU
     1.80, // AM
     1.69, // CM
-    1.69, // BK
+    1.68, // BK
     1.68, // CF
     1.65, // ES
     1.67, // FM
@@ -427,7 +432,7 @@ pub const VALENCIES: [Option<[Option<i8>; 4]>; 119] = [
 
 // Mass of each element's MOST ABUNDANT isotope, indexed by atomic number.
 //
-// Derived from ISOTOPES rather than written out, because the two are the same
+// Derived from ISOTOPE_TABLE rather than written out, because the two are the same
 // fact and keeping them as two hand-maintained tables is what went wrong: this
 // array used to hold each element's LIGHTEST isotope instead, which differs
 // from the most abundant one for 39 elements. Helium read 3.0160 (helium-3,
@@ -437,13 +442,13 @@ pub const VALENCIES: [Option<[Option<i8>; 4]>; 119] = [
 // plausible masses for the element. Deriving it makes that class of drift
 // impossible.
 //
-// ISOTOPES is ordered by decreasing abundance, so entry 0 is the one wanted.
-// For the 34 elements with no stable isotope ISOTOPES is empty and the value
+// ISOTOPE_TABLE is ordered by decreasing abundance, so entry 0 is the one wanted.
+// For the 34 elements with no stable isotope it has none and the value
 // comes from UNSTABLE_ELEMENT_MASSES below.
 pub const MONOISOTOPIC_MASSES: [f64; 119] = build_monoisotopic_masses();
 
 // Reference nuclide masses for the elements that have no stable isotope, where
-// ISOTOPES has nothing to offer.
+// ISOTOPE_TABLE has nothing to offer.
 //
 // The convention is the IUPAC one: the longest-lived nuclide. That is also the
 // nuclide STANDARD_ATOMIC_WEIGHTS names for these elements, and the five marked
@@ -452,10 +457,11 @@ pub const MONOISOTOPIC_MASSES: [f64; 119] = build_monoisotopic_masses();
 // against Pu-244. Two tables in one crate naming different nuclides for the
 // same element is the same failure as the drift above, one table further out.
 //
-// Elements 95 and up have no standard atomic weight to check against, so those
-// entries stand on their existing provenance, which is not recorded.
+// Elements 95 and up have no standard atomic weight to check against. Am, Cm
+// and Cf named a shorter-lived nuclide and now follow the same convention; the
+// masses are NIST's.
 const UNSTABLE_ELEMENT_MASSES: [(u8, f64); 34] = [
-    (43, 97.907216),    // Tc, was Tc-97
+    (43, 97.9072124),   // Tc-98, was Tc-97
     (61, 144.9127559),  // Pm
     (84, 208.9824308),  // Po
     (85, 209.9871479),  // At
@@ -465,10 +471,10 @@ const UNSTABLE_ELEMENT_MASSES: [(u8, f64); 34] = [
     (89, 227.0277523),  // Ac
     (93, 237.0481734),  // Np, was Np-236
     (94, 244.064204),   // Pu, was Pu-238
-    (95, 241.0568293),  // Am
-    (96, 243.0613893),  // Cm
+    (95, 243.0613813),  // Am-243, was Am-241
+    (96, 247.0703541),  // Cm-247, was Cm-243
     (97, 247.0703073),  // Bk
-    (98, 249.0748539),  // Cf
+    (98, 251.0795886),  // Cf-251, was Cf-249
     (99, 252.08298),    // Es
     (100, 257.0951061), // Fm
     (101, 258.0984315), // Md
@@ -495,9 +501,11 @@ const fn build_monoisotopic_masses() -> [f64; 119] {
     let mut masses = [0.0; 119];
     let mut z = 1;
     while z < 119 {
-        masses[z] = match ISOTOPES[z][0] {
-            Some(isotope) => isotope.mass,
-            None => unstable_element_mass(z as u8),
+        let isotopes = isotopes_of(z as u8);
+        masses[z] = if isotopes.is_empty() {
+            unstable_element_mass(z as u8)
+        } else {
+            isotopes[0].mass
         };
         z += 1;
     }
@@ -620,7 +628,7 @@ pub const VALENCE_ELECTRONS: [u8; 119] = [
     12, // FM
     13, // MD
     14, // NO
-    3,  // LR
+    15, // LR
     4,  // RF
     5,  // DB
     6,  // SG
@@ -629,7 +637,7 @@ pub const VALENCE_ELECTRONS: [u8; 119] = [
     9,  // MT
     10, // DS
     11, // RG
-    12, // CN
+    2,  // CN
     3,  // NH
     4,  // FL
     5,  // MC
@@ -811,7 +819,7 @@ pub fn atomic_numbers(symbol: &str) -> Option<u8> {
    (b"OG", 118),)
 }
 
-// Electronegativities baused on the Pauling scale, scaled by a factor of 100 to avoid floating point errors
+// Electronegativities on the Pauling scale, times 100, so carbon's 2.55 is 255
 // Sources:
 // L. Pauling, The Nature of the Chemical Bond, Cornell Univ., USA, 3rd ed., 1960.
 // Allred, A. Louis. "Electronegativity values from thermochemical data." Journal of inorganic and nuclear chemistry 17.3-4 (1961): 215-221.
@@ -823,9 +831,9 @@ pub const ELECTRONEGATIVITIES_PAULING: [Option<u16>; 119] = [
     Some(98),  // LI
     Some(157), // BE
     Some(204), // B
-    Some(254), // C
+    Some(255), // C
     Some(304), // N
-    Some(350), // O
+    Some(344), // O
     Some(398), // F
     None,      // NE
     Some(93),  // NA
@@ -849,9 +857,9 @@ pub const ELECTRONEGATIVITIES_PAULING: [Option<u16>; 119] = [
     Some(190), // CU
     Some(165), // ZN
     Some(181), // GA
-    Some(200), // GE
+    Some(201), // GE
     Some(218), // AS
-    Some(254), // SE
+    Some(255), // SE
     Some(296), // BR
     Some(300), // KR
     Some(82),  // RB
@@ -862,13 +870,13 @@ pub const ELECTRONEGATIVITIES_PAULING: [Option<u16>; 119] = [
     Some(216), // MO
     Some(190), // TC
     Some(220), // RU
-    Some(227), // RH
+    Some(228), // RH
     Some(220), // PD
     Some(193), // AG
     Some(169), // CD
     Some(178), // IN
     Some(196), // SN
-    Some(204), // SB
+    Some(205), // SB
     Some(210), // TE
     Some(266), // I
     Some(260), // XE
@@ -876,8 +884,8 @@ pub const ELECTRONEGATIVITIES_PAULING: [Option<u16>; 119] = [
     Some(89),  // BA
     Some(110), // LA
     Some(112), // CE
-    Some(112), // PR
-    Some(113), // ND
+    Some(113), // PR
+    Some(114), // ND
     None,      // PM
     Some(117), // SM
     None,      // EU
@@ -895,7 +903,7 @@ pub const ELECTRONEGATIVITIES_PAULING: [Option<u16>; 119] = [
     Some(190), // RE
     Some(220), // OS
     Some(220), // IR
-    Some(227), // PT
+    Some(228), // PT
     Some(254), // AU
     Some(200), // HG
     Some(162), // TL
@@ -938,7 +946,9 @@ pub const ELECTRONEGATIVITIES_PAULING: [Option<u16>; 119] = [
     None,      // OG
 ];
 
-// TODO add references
+// Allen electronegativities, times 1000, so carbon's 2.544 is 2544.
+// L. C. Allen, J. Am. Chem. Soc. 1989, 111, 9003; J. B. Mann, T. L. Meek and
+// L. C. Allen, J. Am. Chem. Soc. 2000, 122, 2780.
 pub const ELECTRONEGATIVITIES_ALLEN: [Option<u16>; 119] = [
     None,       // Dummy value
     Some(2300), // H
@@ -3024,20 +3034,29 @@ pub const OXIDATION_STATES_EXHAUSTIVE: [Option<[Option<i8>; 13]>; 119] = [
     None, //OG
 ];
 
-#[derive(Clone, Copy)]
+/// One naturally occurring isotope of an element.
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Isotope {
+    /// Nuclide mass, in daltons.
     pub mass: f64,
+    /// Fraction of the element's atoms on Earth, from 0 to 1.
     pub abundance: f64,
+    /// Nucleon count. Exact, where rounding `mass` is not quite: no nuclide's
+    /// mass is half a dalton from it, but reading it off saves the guess.
+    pub mass_number: u16,
 }
 
+/// An element's natural isotopes, most abundant first.
+#[derive(Clone)]
 pub struct IsotopeIter {
-    isotopes: [Option<Isotope>; 4],
-    index: usize,
+    isotopes: std::slice::Iter<'static, Isotope>,
 }
 
 impl IsotopeIter {
-    pub fn new(isotopes: [Option<Isotope>; 4]) -> IsotopeIter {
-        IsotopeIter { isotopes, index: 0 }
+    pub fn new(isotopes: &'static [Isotope]) -> IsotopeIter {
+        IsotopeIter {
+            isotopes: isotopes.iter(),
+        }
     }
 }
 
@@ -3045,16 +3064,15 @@ impl Iterator for IsotopeIter {
     type Item = Isotope;
 
     fn next(&mut self) -> Option<Self::Item> {
-        while self.index < self.isotopes.len() {
-            if let Some(isotope) = &self.isotopes[self.index] {
-                self.index += 1;
-                return Some(*isotope);
-            }
-            self.index += 1;
-        }
-        None
+        self.isotopes.next().copied()
+    }
+
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        self.isotopes.size_hint()
     }
 }
+
+impl ExactSizeIterator for IsotopeIter {}
 
 pub struct OxidationStateIter {
     oxidation_states: [Option<i8>; 9],
@@ -3143,458 +3161,336 @@ impl Iterator for ValencyIter {
     }
 }
 
-// This is to shorten the isotopes array
-const fn iso(mass: f64, abundance: f64) -> Isotope {
-    Isotope { mass, abundance }
+// This is to shorten the isotopes table.
+const fn iso(mass_number: u16, mass: f64, abundance: f64) -> Isotope {
+    Isotope {
+        mass,
+        abundance,
+        mass_number,
+    }
 }
-// Taken from: <https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=&all=all&ascii=ascii&isotype=some>
-// Zero padding is used to make the array index match the atomic number
-// They are sorted by their abundance
-pub const ISOTOPES: [[Option<Isotope>; 4]; 119] = [
-    [None, None, None, None], // Padding
-    [
-        Some(iso(1.00782503223, 0.999885)),
-        Some(iso(2.01410177812, 0.000115)),
-        None,
-        None,
-    ], // H
-    [
-        Some(iso(4.00260325413, 0.99999866)),
-        Some(Isotope {
-            mass: 3.0160293201,
-            abundance: 1.34e-06,
-        }),
-        None,
-        None,
-    ], // HE
-    [
-        Some(iso(7.0160034366, 0.9241)),
-        Some(iso(6.0151228874, 0.0759)),
-        None,
-        None,
-    ], // LI
-    [Some(iso(9.012183065, 1.0)), None, None, None], // BE
-    [
-        Some(iso(11.00930536, 0.801)),
-        Some(iso(10.01293695, 0.199)),
-        None,
-        None,
-    ], // B
-    [
-        Some(iso(12.0, 0.9893)),
-        Some(iso(13.00335483507, 0.0107)),
-        None,
-        None,
-    ], // C
-    [
-        Some(iso(14.00307400443, 0.99636)),
-        Some(iso(15.00010889888, 0.00364)),
-        None,
-        None,
-    ], // N
-    [
-        Some(iso(15.99491461957, 0.99757)),
-        Some(iso(17.99915961286, 0.00205)),
-        Some(iso(16.9991317565, 0.00038)),
-        None,
-    ], // O
-    [Some(iso(18.99840316273, 1.0)), None, None, None], // F
-    [
-        Some(iso(19.9924401762, 0.9048)),
-        Some(iso(21.991385114, 0.0925)),
-        Some(iso(20.993846685, 0.0027)),
-        None,
-    ], // NE
-    [Some(iso(22.989769282, 1.0)), None, None, None], // NA
-    [
-        Some(iso(23.985041697, 0.7899)),
-        Some(iso(25.982592968, 0.1101)),
-        Some(iso(24.985836976, 0.1)),
-        None,
-    ], // MG
-    [Some(iso(26.98153853, 1.0)), None, None, None], // AL
-    [
-        Some(iso(27.97692653465, 0.92223)),
-        Some(iso(28.9764946649, 0.04685)),
-        Some(iso(29.973770136, 0.03092)),
-        None,
-    ], // SI
-    [Some(iso(30.97376199842, 1.0)), None, None, None], // P
-    [
-        Some(iso(31.9720711744, 0.9499)),
-        Some(iso(33.967867004, 0.0425)),
-        Some(iso(32.9714589098, 0.0075)),
-        Some(iso(35.96708071, 0.0001)),
-    ], // S
-    [
-        Some(iso(34.968852682, 0.7576)),
-        Some(iso(36.965902602, 0.2424)),
-        None,
-        None,
-    ], // CL
-    [
-        Some(Isotope {
-            mass: 39.9623831237,
-            abundance: 0.996035,
-        }),
-        Some(iso(35.967545105, 0.003336)),
-        Some(iso(37.96273211, 0.000629)),
-        None,
-    ], // AR
-    [
-        Some(iso(38.9637064864, 0.932581)),
-        Some(iso(40.9618252579, 0.067302)),
-        Some(iso(39.963998166, 0.000117)),
-        None,
-    ], // K
-    [
-        Some(iso(39.962590863, 0.96941)),
-        Some(iso(43.95548156, 0.02086)),
-        Some(iso(41.95861783, 0.00647)),
-        Some(iso(47.95252276, 0.00187)),
-    ], // CA
-    [Some(iso(44.95590828, 1.0)), None, None, None], // SC
-    [
-        Some(iso(47.94794198, 0.7372)),
-        Some(iso(45.95262772, 0.0825)),
-        Some(iso(46.95175879, 0.0744)),
-        Some(iso(48.94786568, 0.0541)),
-    ], // TI
-    [
-        Some(iso(50.94395704, 0.9975)),
-        Some(iso(49.94715601, 0.0025)),
-        None,
-        None,
-    ], // V
-    [
-        Some(iso(51.94050623, 0.83789)),
-        Some(iso(52.94064815, 0.09501)),
-        Some(iso(49.94604183, 0.04345)),
-        Some(iso(53.93887916, 0.02365)),
-    ], // CR
-    [Some(iso(54.93804391, 1.0)), None, None, None], // MN
-    [
-        Some(iso(55.93493633, 0.91754)),
-        Some(iso(53.93960899, 0.05845)),
-        Some(iso(56.93539284, 0.02119)),
-        Some(iso(57.93327443, 0.00282)),
-    ], // FE
-    [Some(iso(58.93319429, 1.0)), None, None, None], // CO
-    [
-        Some(iso(57.93534241, 0.68077)),
-        Some(iso(59.93078588, 0.26223)),
-        Some(iso(61.92834537, 0.036346)),
-        Some(iso(60.93105557, 0.011399)),
-    ], // NI
-    [
-        Some(iso(62.92959772, 0.6915)),
-        Some(iso(64.9277897, 0.3085)),
-        None,
-        None,
-    ], // CU
-    [
-        Some(iso(63.92914201, 0.4917)),
-        Some(iso(65.92603381, 0.2773)),
-        Some(iso(67.92484455, 0.1845)),
-        Some(iso(66.92712775, 0.0404)),
-    ], // ZN
-    [
-        Some(iso(68.9255735, 0.60108)),
-        Some(iso(70.92470258, 0.39892)),
-        None,
-        None,
-    ], // GA
-    [
-        Some(iso(73.921177761, 0.365)),
-        Some(iso(71.922075826, 0.2745)),
-        Some(iso(69.92424875, 0.2057)),
-        Some(iso(72.923458956, 0.0775)),
-    ], // GE
-    [Some(iso(74.92159457, 1.0)), None, None, None], // AS
-    [
-        Some(iso(79.9165218, 0.4961)),
-        Some(iso(77.91730928, 0.2377)),
-        Some(iso(75.919213704, 0.0937)),
-        Some(iso(81.9166995, 0.0873)),
-    ], // SE
-    [
-        Some(iso(78.9183376, 0.5069)),
-        Some(iso(80.9162897, 0.4931)),
-        None,
-        None,
-    ], // BR
-    [
-        Some(iso(83.9114977282, 0.56987)),
-        Some(iso(85.9106106269, 0.17279)),
-        Some(iso(81.91348273, 0.11593)),
-        Some(iso(82.91412716, 0.115)),
-    ], // KR
-    [
-        Some(iso(84.9117897379, 0.7217)),
-        Some(iso(86.909180531, 0.2783)),
-        None,
-        None,
-    ], // RB
-    [
-        Some(iso(87.9056125, 0.8258)),
-        Some(iso(85.9092606, 0.0986)),
-        Some(iso(86.9088775, 0.07)),
-        Some(iso(83.9134191, 0.0056)),
-    ], // SR
-    [Some(iso(88.9058403, 1.0)), None, None, None], // Y
-    [
-        Some(iso(89.9046977, 0.5145)),
-        Some(iso(93.9063108, 0.1738)),
-        Some(iso(91.9050347, 0.1715)),
-        Some(iso(90.9056396, 0.1122)),
-    ], // ZR
-    [Some(iso(92.906373, 1.0)), None, None, None], // NB
-    [
-        Some(iso(97.90540482, 0.2439)),
-        Some(iso(95.90467612, 0.1667)),
-        Some(iso(94.90583877, 0.1584)),
-        Some(iso(91.90680796, 0.1453)),
-    ], // MO
-    [None, None, None, None], // TC
-    [
-        Some(iso(101.9043441, 0.3155)),
-        Some(iso(103.9054275, 0.1862)),
-        Some(iso(100.9055769, 0.1706)),
-        Some(iso(98.9059341, 0.1276)),
-    ], // RU
-    [Some(iso(102.905498, 1.0)), None, None, None], // RH
-    [
-        Some(iso(105.9034804, 0.2733)),
-        Some(iso(107.9038916, 0.2646)),
-        Some(iso(104.9050796, 0.2233)),
-        Some(iso(109.9051722, 0.1172)),
-    ], // PD
-    [
-        Some(iso(106.9050916, 0.51839)),
-        Some(iso(108.9047553, 0.48161)),
-        None,
-        None,
-    ], // AG
-    [
-        Some(iso(113.90336509, 0.2873)),
-        Some(iso(111.90276287, 0.2413)),
-        Some(iso(110.90418287, 0.128)),
-        Some(iso(109.90300661, 0.1249)),
-    ], // CD
-    [
-        Some(iso(114.903878776, 0.9571)),
-        Some(iso(112.90406184, 0.0429)),
-        None,
-        None,
-    ], // IN
-    [
-        Some(iso(119.90220163, 0.3258)),
-        Some(iso(117.90160657, 0.2422)),
-        Some(iso(115.9017428, 0.1454)),
-        Some(iso(118.90331117, 0.0859)),
-    ], // SN
-    [
-        Some(iso(120.903812, 0.5721)),
-        Some(iso(122.9042132, 0.4279)),
-        None,
-        None,
-    ], // SB
-    [
-        Some(iso(129.906222748, 0.3408)),
-        Some(iso(127.90446128, 0.3174)),
-        Some(iso(125.9033109, 0.1884)),
-        Some(iso(124.9044299, 0.0707)),
-    ], // TE
-    [Some(iso(126.9044719, 1.0)), None, None, None], // I
-    [
-        Some(iso(131.9041550856, 0.269086)),
-        Some(iso(128.9047808611, 0.264006)),
-        Some(iso(130.90508406, 0.212324)),
-        Some(iso(133.90539466, 0.104357)),
-    ], // XE
-    [Some(iso(132.905451961, 1.0)), None, None, None], // CS
-    [
-        Some(iso(137.905247, 0.71698)),
-        Some(iso(136.90582714, 0.11232)),
-        Some(iso(135.90457573, 0.07854)),
-        Some(iso(134.90568838, 0.06592)),
-    ], // BA
-    [
-        Some(iso(138.9063563, 0.9991119)),
-        Some(iso(137.9071149, 0.0008881)),
-        None,
-        None,
-    ], // LA
-    [
-        Some(iso(139.9054431, 0.8845)),
-        Some(iso(141.9092504, 0.11114)),
-        Some(iso(137.905991, 0.00251)),
-        Some(iso(135.90712921, 0.00185)),
-    ], // CE
-    [Some(iso(140.9076576, 1.0)), None, None, None], // PR
-    [
-        Some(iso(141.907729, 0.27152)),
-        Some(iso(143.910093, 0.23798)),
-        Some(iso(145.9131226, 0.17189)),
-        Some(iso(142.90982, 0.12174)),
-    ], // ND
-    [None, None, None, None], // PM
-    [
-        Some(iso(151.9197397, 0.2675)),
-        Some(iso(153.9222169, 0.2275)),
-        Some(iso(146.9149044, 0.1499)),
-        Some(iso(148.9171921, 0.1382)),
-    ], // SM
-    [
-        Some(iso(152.921238, 0.5219)),
-        Some(iso(150.9198578, 0.4781)),
-        None,
-        None,
-    ], // EU
-    [
-        Some(iso(157.9241123, 0.2484)),
-        Some(iso(159.9270624, 0.2186)),
-        Some(iso(155.9221312, 0.2047)),
-        Some(iso(156.9239686, 0.1565)),
-    ], // GD
-    [Some(iso(158.9253547, 1.0)), None, None, None], // TB
-    [
-        Some(iso(163.9291819, 0.2826)),
-        Some(iso(161.9268056, 0.25475)),
-        Some(iso(162.9287383, 0.24896)),
-        Some(iso(160.9269405, 0.18889)),
-    ], // DY
-    [Some(iso(164.9303288, 1.0)), None, None, None], // HO
-    [
-        Some(iso(165.9302995, 0.33503)),
-        Some(iso(167.9323767, 0.26978)),
-        Some(iso(166.9320546, 0.22869)),
-        Some(iso(169.9354702, 0.1491)),
-    ], // ER
-    [Some(iso(168.9342179, 1.0)), None, None, None], // TM
-    [
-        Some(iso(173.9388664, 0.32026)),
-        Some(iso(171.9363859, 0.2168)),
-        Some(iso(172.9382151, 0.16103)),
-        Some(iso(170.9363302, 0.1409)),
-    ], // YB
-    [
-        Some(iso(174.9407752, 0.97401)),
-        Some(iso(175.9426897, 0.02599)),
-        None,
-        None,
-    ], // LU
-    [
-        Some(iso(179.946557, 0.3508)),
-        Some(iso(177.9437058, 0.2728)),
-        Some(iso(176.9432277, 0.186)),
-        Some(iso(178.9458232, 0.1362)),
-    ], // HF
-    [
-        Some(iso(180.9479958, 0.9998799)),
-        Some(iso(179.9474648, 0.0001201)),
-        None,
-        None,
-    ], // TA
-    [
-        Some(iso(183.95093092, 0.3064)),
-        Some(iso(185.9543628, 0.2843)),
-        Some(iso(181.94820394, 0.265)),
-        Some(iso(182.95022275, 0.1431)),
-    ], // W
-    [
-        Some(iso(186.9557501, 0.626)),
-        Some(iso(184.9529545, 0.374)),
-        None,
-        None,
-    ], // RE
-    [
-        Some(iso(191.961477, 0.4078)),
-        Some(iso(189.9584437, 0.2626)),
-        Some(iso(188.9581442, 0.1615)),
-        Some(iso(187.9558352, 0.1324)),
-    ], // OS
-    [
-        Some(iso(192.9629216, 0.627)),
-        Some(iso(190.9605893, 0.373)),
-        None,
-        None,
-    ], // IR
-    [
-        Some(iso(194.9647917, 0.3378)),
-        Some(iso(193.9626809, 0.3286)),
-        Some(iso(195.96495209, 0.2521)),
-        Some(iso(197.9678949, 0.07356)),
-    ], // PT
-    [Some(iso(196.96656879, 1.0)), None, None, None], // AU
-    [
-        Some(iso(201.9706434, 0.2986)),
-        Some(iso(199.96832659, 0.231)),
-        Some(iso(198.96828064, 0.1687)),
-        Some(iso(200.97030284, 0.1318)),
-    ], // HG
-    [
-        Some(iso(204.9744278, 0.7048)),
-        Some(iso(202.9723446, 0.2952)),
-        None,
-        None,
-    ], // TL
-    [
-        Some(iso(207.9766525, 0.524)),
-        Some(iso(205.9744657, 0.241)),
-        Some(iso(206.9758973, 0.221)),
-        Some(iso(203.973044, 0.014)),
-    ], // PB
-    [Some(iso(208.9803991, 1.0)), None, None, None], // BI
-    [None, None, None, None], // PO
-    [None, None, None, None], // AT
-    [None, None, None, None], // RN
-    [None, None, None, None], // FR
-    [None, None, None, None], // RA
-    [None, None, None, None], // AC
-    // Thorium and uranium each used to carry a leading entry whose abundance
-    // field held the element's STANDARD ATOMIC WEIGHT (232.0377 and 238.02891)
-    // rather than an abundance, paired with a mass that is not the dominant
-    // nuclide. Since this table is ordered by decreasing abundance, a value of
-    // 232 sorted ahead of a genuine 1.0, so everything reading the first entry
-    // -- `most_abundant_isotope`, and MONOISOTOPIC_MASSES through it -- got
-    // Th-230 and U-233 instead of Th-232 and U-238. Natural thorium is
-    // essentially all Th-232 and natural uranium 99.27% U-238.
-    [Some(iso(232.0380558, 1.0)), None, None, None], // TH
-    [Some(iso(231.0358842, 1.0)), None, None, None], // PA
-    [
-        Some(iso(238.0507884, 0.992742)),
-        Some(iso(235.0439301, 0.007204)),
-        Some(iso(234.0409523, 5.4e-05)),
-        None,
-    ], // U
-    [None, None, None, None],                        // NP
-    [None, None, None, None],                        // PU
-    [None, None, None, None],                        // AM
-    [None, None, None, None],                        // CM
-    [None, None, None, None],                        // BK
-    [None, None, None, None],                        // CF
-    [None, None, None, None],                        // ES
-    [None, None, None, None],                        // FM
-    [None, None, None, None],                        // MD
-    [None, None, None, None],                        // NO
-    [None, None, None, None],                        // LR
-    [None, None, None, None],                        // RF
-    [None, None, None, None],                        // DB
-    [None, None, None, None],                        // SG
-    [None, None, None, None],                        // BH
-    [None, None, None, None],                        // HS
-    [None, None, None, None],                        // MT
-    [None, None, None, None],                        // DS
-    [None, None, None, None],                        // RG
-    [None, None, None, None],                        // CN
-    [None, None, None, None],                        // NH
-    [None, None, None, None],                        // FL
-    [None, None, None, None],                        // MC
-    [None, None, None, None],                        // LV
-    [None, None, None, None],                        // TS
-    [None, None, None, None],                        // OG
+
+/// The isotopes of element `z` are `ISOTOPE_TABLE[ISOTOPE_OFFSETS[z]..ISOTOPE_OFFSETS[z + 1]]`;
+/// [`isotopes_of`] reads them out.
+///
+/// Every naturally occurring isotope, from NIST's Atomic Weights and Isotopic
+/// Compositions: <https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=&all=all&ascii=ascii&isotype=some>.
+/// Within an element they are ordered by decreasing abundance, so the first is
+/// the most abundant. One flat table and an offset per element rather than a
+/// fixed number of slots per element: tin has ten isotopes, and a slot array
+/// wide enough for it would be mostly padding. It is 288 entries and 120
+/// offsets, and a lookup is two loads and a slice.
+pub const ISOTOPE_TABLE: [Isotope; 288] = [
+    iso(1, 1.00782503223, 0.999885),    // H-1
+    iso(2, 2.01410177812, 0.000115),    // H-2
+    iso(4, 4.00260325413, 0.99999866),  // He-4
+    iso(3, 3.0160293201, 0.00000134),   // He-3
+    iso(7, 7.0160034366, 0.9241),       // Li-7
+    iso(6, 6.0151228874, 0.0759),       // Li-6
+    iso(9, 9.012183065, 1.0),           // Be-9
+    iso(11, 11.00930536, 0.801),        // B-11
+    iso(10, 10.01293695, 0.199),        // B-10
+    iso(12, 12.0000000, 0.9893),        // C-12
+    iso(13, 13.00335483507, 0.0107),    // C-13
+    iso(14, 14.00307400443, 0.99636),   // N-14
+    iso(15, 15.00010889888, 0.00364),   // N-15
+    iso(16, 15.99491461957, 0.99757),   // O-16
+    iso(18, 17.99915961286, 0.00205),   // O-18
+    iso(17, 16.99913175650, 0.00038),   // O-17
+    iso(19, 18.99840316273, 1.0),       // F-19
+    iso(20, 19.9924401762, 0.9048),     // Ne-20
+    iso(22, 21.991385114, 0.0925),      // Ne-22
+    iso(21, 20.993846685, 0.0027),      // Ne-21
+    iso(23, 22.9897692820, 1.0),        // Na-23
+    iso(24, 23.985041697, 0.7899),      // Mg-24
+    iso(26, 25.982592968, 0.1101),      // Mg-26
+    iso(25, 24.985836976, 0.1000),      // Mg-25
+    iso(27, 26.98153853, 1.0),          // Al-27
+    iso(28, 27.97692653465, 0.92223),   // Si-28
+    iso(29, 28.97649466490, 0.04685),   // Si-29
+    iso(30, 29.973770136, 0.03092),     // Si-30
+    iso(31, 30.97376199842, 1.0),       // P-31
+    iso(32, 31.9720711744, 0.9499),     // S-32
+    iso(34, 33.967867004, 0.0425),      // S-34
+    iso(33, 32.9714589098, 0.0075),     // S-33
+    iso(36, 35.96708071, 0.0001),       // S-36
+    iso(35, 34.968852682, 0.7576),      // Cl-35
+    iso(37, 36.965902602, 0.2424),      // Cl-37
+    iso(40, 39.9623831237, 0.996035),   // Ar-40
+    iso(36, 35.967545105, 0.003336),    // Ar-36
+    iso(38, 37.96273211, 0.000629),     // Ar-38
+    iso(39, 38.9637064864, 0.932581),   // K-39
+    iso(41, 40.9618252579, 0.067302),   // K-41
+    iso(40, 39.963998166, 0.000117),    // K-40
+    iso(40, 39.962590863, 0.96941),     // Ca-40
+    iso(44, 43.95548156, 0.02086),      // Ca-44
+    iso(42, 41.95861783, 0.00647),      // Ca-42
+    iso(48, 47.95252276, 0.00187),      // Ca-48
+    iso(43, 42.95876644, 0.00135),      // Ca-43
+    iso(46, 45.9536890, 0.00004),       // Ca-46
+    iso(45, 44.95590828, 1.0),          // Sc-45
+    iso(48, 47.94794198, 0.7372),       // Ti-48
+    iso(46, 45.95262772, 0.0825),       // Ti-46
+    iso(47, 46.95175879, 0.0744),       // Ti-47
+    iso(49, 48.94786568, 0.0541),       // Ti-49
+    iso(50, 49.94478689, 0.0518),       // Ti-50
+    iso(51, 50.94395704, 0.99750),      // V-51
+    iso(50, 49.94715601, 0.00250),      // V-50
+    iso(52, 51.94050623, 0.83789),      // Cr-52
+    iso(53, 52.94064815, 0.09501),      // Cr-53
+    iso(50, 49.94604183, 0.04345),      // Cr-50
+    iso(54, 53.93887916, 0.02365),      // Cr-54
+    iso(55, 54.93804391, 1.0),          // Mn-55
+    iso(56, 55.93493633, 0.91754),      // Fe-56
+    iso(54, 53.93960899, 0.05845),      // Fe-54
+    iso(57, 56.93539284, 0.02119),      // Fe-57
+    iso(58, 57.93327443, 0.00282),      // Fe-58
+    iso(59, 58.93319429, 1.0),          // Co-59
+    iso(58, 57.93534241, 0.68077),      // Ni-58
+    iso(60, 59.93078588, 0.26223),      // Ni-60
+    iso(62, 61.92834537, 0.036346),     // Ni-62
+    iso(61, 60.93105557, 0.011399),     // Ni-61
+    iso(64, 63.92796682, 0.009255),     // Ni-64
+    iso(63, 62.92959772, 0.6915),       // Cu-63
+    iso(65, 64.92778970, 0.3085),       // Cu-65
+    iso(64, 63.92914201, 0.4917),       // Zn-64
+    iso(66, 65.92603381, 0.2773),       // Zn-66
+    iso(68, 67.92484455, 0.1845),       // Zn-68
+    iso(67, 66.92712775, 0.0404),       // Zn-67
+    iso(70, 69.9253192, 0.0061),        // Zn-70
+    iso(69, 68.9255735, 0.60108),       // Ga-69
+    iso(71, 70.92470258, 0.39892),      // Ga-71
+    iso(74, 73.921177761, 0.3650),      // Ge-74
+    iso(72, 71.922075826, 0.2745),      // Ge-72
+    iso(70, 69.92424875, 0.2057),       // Ge-70
+    iso(73, 72.923458956, 0.0775),      // Ge-73
+    iso(76, 75.921402726, 0.0773),      // Ge-76
+    iso(75, 74.92159457, 1.0),          // As-75
+    iso(80, 79.9165218, 0.4961),        // Se-80
+    iso(78, 77.91730928, 0.2377),       // Se-78
+    iso(76, 75.919213704, 0.0937),      // Se-76
+    iso(82, 81.9166995, 0.0873),        // Se-82
+    iso(77, 76.919914154, 0.0763),      // Se-77
+    iso(74, 73.922475934, 0.0089),      // Se-74
+    iso(79, 78.9183376, 0.5069),        // Br-79
+    iso(81, 80.9162897, 0.4931),        // Br-81
+    iso(84, 83.9114977282, 0.56987),    // Kr-84
+    iso(86, 85.9106106269, 0.17279),    // Kr-86
+    iso(82, 81.91348273, 0.11593),      // Kr-82
+    iso(83, 82.91412716, 0.11500),      // Kr-83
+    iso(80, 79.91637808, 0.02286),      // Kr-80
+    iso(78, 77.92036494, 0.00355),      // Kr-78
+    iso(85, 84.9117897379, 0.7217),     // Rb-85
+    iso(87, 86.9091805310, 0.2783),     // Rb-87
+    iso(88, 87.9056125, 0.8258),        // Sr-88
+    iso(86, 85.9092606, 0.0986),        // Sr-86
+    iso(87, 86.9088775, 0.0700),        // Sr-87
+    iso(84, 83.9134191, 0.0056),        // Sr-84
+    iso(89, 88.9058403, 1.0),           // Y-89
+    iso(90, 89.9046977, 0.5145),        // Zr-90
+    iso(94, 93.9063108, 0.1738),        // Zr-94
+    iso(92, 91.9050347, 0.1715),        // Zr-92
+    iso(91, 90.9056396, 0.1122),        // Zr-91
+    iso(96, 95.9082714, 0.0280),        // Zr-96
+    iso(93, 92.9063730, 1.0),           // Nb-93
+    iso(98, 97.90540482, 0.2439),       // Mo-98
+    iso(96, 95.90467612, 0.1667),       // Mo-96
+    iso(95, 94.90583877, 0.1584),       // Mo-95
+    iso(92, 91.90680796, 0.1453),       // Mo-92
+    iso(100, 99.9074718, 0.0982),       // Mo-100
+    iso(97, 96.90601812, 0.0960),       // Mo-97
+    iso(94, 93.90508490, 0.0915),       // Mo-94
+    iso(102, 101.9043441, 0.3155),      // Ru-102
+    iso(104, 103.9054275, 0.1862),      // Ru-104
+    iso(101, 100.9055769, 0.1706),      // Ru-101
+    iso(99, 98.9059341, 0.1276),        // Ru-99
+    iso(100, 99.9042143, 0.1260),       // Ru-100
+    iso(96, 95.90759025, 0.0554),       // Ru-96
+    iso(98, 97.9052868, 0.0187),        // Ru-98
+    iso(103, 102.9054980, 1.0),         // Rh-103
+    iso(106, 105.9034804, 0.2733),      // Pd-106
+    iso(108, 107.9038916, 0.2646),      // Pd-108
+    iso(105, 104.9050796, 0.2233),      // Pd-105
+    iso(110, 109.90517220, 0.1172),     // Pd-110
+    iso(104, 103.9040305, 0.1114),      // Pd-104
+    iso(102, 101.9056022, 0.0102),      // Pd-102
+    iso(107, 106.9050916, 0.51839),     // Ag-107
+    iso(109, 108.9047553, 0.48161),     // Ag-109
+    iso(114, 113.90336509, 0.2873),     // Cd-114
+    iso(112, 111.90276287, 0.2413),     // Cd-112
+    iso(111, 110.90418287, 0.1280),     // Cd-111
+    iso(110, 109.90300661, 0.1249),     // Cd-110
+    iso(113, 112.90440813, 0.1222),     // Cd-113
+    iso(116, 115.90476315, 0.0749),     // Cd-116
+    iso(106, 105.9064599, 0.0125),      // Cd-106
+    iso(108, 107.9041834, 0.0089),      // Cd-108
+    iso(115, 114.903878776, 0.9571),    // In-115
+    iso(113, 112.90406184, 0.0429),     // In-113
+    iso(120, 119.90220163, 0.3258),     // Sn-120
+    iso(118, 117.90160657, 0.2422),     // Sn-118
+    iso(116, 115.90174280, 0.1454),     // Sn-116
+    iso(119, 118.90331117, 0.0859),     // Sn-119
+    iso(117, 116.90295398, 0.0768),     // Sn-117
+    iso(124, 123.9052766, 0.0579),      // Sn-124
+    iso(122, 121.9034438, 0.0463),      // Sn-122
+    iso(112, 111.90482387, 0.0097),     // Sn-112
+    iso(114, 113.9027827, 0.0066),      // Sn-114
+    iso(115, 114.903344699, 0.0034),    // Sn-115
+    iso(121, 120.9038120, 0.5721),      // Sb-121
+    iso(123, 122.9042132, 0.4279),      // Sb-123
+    iso(130, 129.906222748, 0.3408),    // Te-130
+    iso(128, 127.90446128, 0.3174),     // Te-128
+    iso(126, 125.9033109, 0.1884),      // Te-126
+    iso(125, 124.9044299, 0.0707),      // Te-125
+    iso(124, 123.9028171, 0.0474),      // Te-124
+    iso(122, 121.9030435, 0.0255),      // Te-122
+    iso(123, 122.9042698, 0.0089),      // Te-123
+    iso(120, 119.9040593, 0.0009),      // Te-120
+    iso(127, 126.9044719, 1.0),         // I-127
+    iso(132, 131.9041550856, 0.269086), // Xe-132
+    iso(129, 128.9047808611, 0.264006), // Xe-129
+    iso(131, 130.90508406, 0.212324),   // Xe-131
+    iso(134, 133.90539466, 0.104357),   // Xe-134
+    iso(136, 135.907214484, 0.088573),  // Xe-136
+    iso(130, 129.903509349, 0.040710),  // Xe-130
+    iso(128, 127.9035310, 0.019102),    // Xe-128
+    iso(124, 123.9058920, 0.000952),    // Xe-124
+    iso(126, 125.9042983, 0.000890),    // Xe-126
+    iso(133, 132.9054519610, 1.0),      // Cs-133
+    iso(138, 137.90524700, 0.71698),    // Ba-138
+    iso(137, 136.90582714, 0.11232),    // Ba-137
+    iso(136, 135.90457573, 0.07854),    // Ba-136
+    iso(135, 134.90568838, 0.06592),    // Ba-135
+    iso(134, 133.90450818, 0.02417),    // Ba-134
+    iso(130, 129.9063207, 0.00106),     // Ba-130
+    iso(132, 131.9050611, 0.00101),     // Ba-132
+    iso(139, 138.9063563, 0.9991119),   // La-139
+    iso(138, 137.9071149, 0.0008881),   // La-138
+    iso(140, 139.9054431, 0.88450),     // Ce-140
+    iso(142, 141.9092504, 0.11114),     // Ce-142
+    iso(138, 137.905991, 0.00251),      // Ce-138
+    iso(136, 135.90712921, 0.00185),    // Ce-136
+    iso(141, 140.9076576, 1.0),         // Pr-141
+    iso(142, 141.9077290, 0.27152),     // Nd-142
+    iso(144, 143.9100930, 0.23798),     // Nd-144
+    iso(146, 145.9131226, 0.17189),     // Nd-146
+    iso(143, 142.9098200, 0.12174),     // Nd-143
+    iso(145, 144.9125793, 0.08293),     // Nd-145
+    iso(148, 147.9168993, 0.05756),     // Nd-148
+    iso(150, 149.9209022, 0.05638),     // Nd-150
+    iso(152, 151.9197397, 0.2675),      // Sm-152
+    iso(154, 153.9222169, 0.2275),      // Sm-154
+    iso(147, 146.9149044, 0.1499),      // Sm-147
+    iso(149, 148.9171921, 0.1382),      // Sm-149
+    iso(148, 147.9148292, 0.1124),      // Sm-148
+    iso(150, 149.9172829, 0.0738),      // Sm-150
+    iso(144, 143.9120065, 0.0307),      // Sm-144
+    iso(153, 152.9212380, 0.5219),      // Eu-153
+    iso(151, 150.9198578, 0.4781),      // Eu-151
+    iso(158, 157.9241123, 0.2484),      // Gd-158
+    iso(160, 159.9270624, 0.2186),      // Gd-160
+    iso(156, 155.9221312, 0.2047),      // Gd-156
+    iso(157, 156.9239686, 0.1565),      // Gd-157
+    iso(155, 154.9226305, 0.1480),      // Gd-155
+    iso(154, 153.9208741, 0.0218),      // Gd-154
+    iso(152, 151.9197995, 0.0020),      // Gd-152
+    iso(159, 158.9253547, 1.0),         // Tb-159
+    iso(164, 163.9291819, 0.28260),     // Dy-164
+    iso(162, 161.9268056, 0.25475),     // Dy-162
+    iso(163, 162.9287383, 0.24896),     // Dy-163
+    iso(161, 160.9269405, 0.18889),     // Dy-161
+    iso(160, 159.9252046, 0.02329),     // Dy-160
+    iso(158, 157.9244159, 0.00095),     // Dy-158
+    iso(156, 155.9242847, 0.00056),     // Dy-156
+    iso(165, 164.9303288, 1.0),         // Ho-165
+    iso(166, 165.9302995, 0.33503),     // Er-166
+    iso(168, 167.9323767, 0.26978),     // Er-168
+    iso(167, 166.9320546, 0.22869),     // Er-167
+    iso(170, 169.9354702, 0.14910),     // Er-170
+    iso(164, 163.9292088, 0.01601),     // Er-164
+    iso(162, 161.9287884, 0.00139),     // Er-162
+    iso(169, 168.9342179, 1.0),         // Tm-169
+    iso(174, 173.9388664, 0.32026),     // Yb-174
+    iso(172, 171.9363859, 0.2168),      // Yb-172
+    iso(173, 172.9382151, 0.16103),     // Yb-173
+    iso(171, 170.9363302, 0.1409),      // Yb-171
+    iso(176, 175.9425764, 0.12996),     // Yb-176
+    iso(170, 169.9347664, 0.02982),     // Yb-170
+    iso(168, 167.9338896, 0.00123),     // Yb-168
+    iso(175, 174.9407752, 0.97401),     // Lu-175
+    iso(176, 175.9426897, 0.02599),     // Lu-176
+    iso(180, 179.9465570, 0.3508),      // Hf-180
+    iso(178, 177.9437058, 0.2728),      // Hf-178
+    iso(177, 176.9432277, 0.1860),      // Hf-177
+    iso(179, 178.9458232, 0.1362),      // Hf-179
+    iso(176, 175.9414076, 0.0526),      // Hf-176
+    iso(174, 173.9400461, 0.0016),      // Hf-174
+    iso(181, 180.9479958, 0.9998799),   // Ta-181
+    iso(180, 179.9474648, 0.0001201),   // Ta-180
+    iso(184, 183.95093092, 0.3064),     // W-184
+    iso(186, 185.9543628, 0.2843),      // W-186
+    iso(182, 181.94820394, 0.2650),     // W-182
+    iso(183, 182.95022275, 0.1431),     // W-183
+    iso(180, 179.9467108, 0.0012),      // W-180
+    iso(187, 186.9557501, 0.6260),      // Re-187
+    iso(185, 184.9529545, 0.3740),      // Re-185
+    iso(192, 191.9614770, 0.4078),      // Os-192
+    iso(190, 189.9584437, 0.2626),      // Os-190
+    iso(189, 188.9581442, 0.1615),      // Os-189
+    iso(188, 187.9558352, 0.1324),      // Os-188
+    iso(187, 186.9557474, 0.0196),      // Os-187
+    iso(186, 185.9538350, 0.0159),      // Os-186
+    iso(184, 183.9524885, 0.0002),      // Os-184
+    iso(193, 192.9629216, 0.627),       // Ir-193
+    iso(191, 190.9605893, 0.373),       // Ir-191
+    iso(195, 194.9647917, 0.3378),      // Pt-195
+    iso(194, 193.9626809, 0.3286),      // Pt-194
+    iso(196, 195.96495209, 0.2521),     // Pt-196
+    iso(198, 197.9678949, 0.07356),     // Pt-198
+    iso(192, 191.9610387, 0.00782),     // Pt-192
+    iso(190, 189.9599297, 0.00012),     // Pt-190
+    iso(197, 196.96656879, 1.0),        // Au-197
+    iso(202, 201.97064340, 0.2986),     // Hg-202
+    iso(200, 199.96832659, 0.2310),     // Hg-200
+    iso(199, 198.96828064, 0.1687),     // Hg-199
+    iso(201, 200.97030284, 0.1318),     // Hg-201
+    iso(198, 197.96676860, 0.0997),     // Hg-198
+    iso(204, 203.97349398, 0.0687),     // Hg-204
+    iso(196, 195.9658326, 0.0015),      // Hg-196
+    iso(205, 204.9744278, 0.7048),      // Tl-205
+    iso(203, 202.9723446, 0.2952),      // Tl-203
+    iso(208, 207.9766525, 0.524),       // Pb-208
+    iso(206, 205.9744657, 0.241),       // Pb-206
+    iso(207, 206.9758973, 0.221),       // Pb-207
+    iso(204, 203.9730440, 0.014),       // Pb-204
+    iso(209, 208.9803991, 1.0),         // Bi-209
+    iso(232, 232.0380558, 1.0),         // Th-232
+    iso(231, 231.0358842, 1.0),         // Pa-231
+    iso(238, 238.0507884, 0.992742),    // U-238
+    iso(235, 235.0439301, 0.007204),    // U-235
+    iso(234, 234.0409523, 0.000054),    // U-234
 ];
+
+/// Where each element's isotopes start in [`ISOTOPE_TABLE`]; see there.
+pub const ISOTOPE_OFFSETS: [u16; 120] = [
+    0, 0, 2, 4, 6, 7, 9, 11, 13, 16, 17, 20, 21, 24, 25, 28, 29, 33, 35, 38, 41, 47, 48, 53, 55,
+    59, 60, 64, 65, 70, 72, 77, 79, 84, 85, 91, 93, 99, 101, 105, 106, 111, 112, 119, 119, 126,
+    127, 133, 135, 143, 145, 155, 157, 165, 166, 175, 176, 183, 185, 189, 190, 197, 197, 204, 206,
+    213, 214, 221, 222, 228, 229, 236, 238, 244, 246, 251, 253, 260, 262, 268, 269, 276, 278, 282,
+    283, 283, 283, 283, 283, 283, 283, 284, 285, 288, 288, 288, 288, 288, 288, 288, 288, 288, 288,
+    288, 288, 288, 288, 288, 288, 288, 288, 288, 288, 288, 288, 288, 288, 288, 288, 288,
+];
+
+/// An element's natural isotopes, most abundant first; empty for an element
+/// with none, or for a number that is not an element.
+pub const fn isotopes_of(atomic_number: u8) -> &'static [Isotope] {
+    let z = atomic_number as usize;
+    if z + 1 >= ISOTOPE_OFFSETS.len() {
+        return &[];
+    }
+    let (start, end) = (ISOTOPE_OFFSETS[z] as usize, ISOTOPE_OFFSETS[z + 1] as usize);
+    ISOTOPE_TABLE.split_at(end).0.split_at(start).1
+}
 
 pub trait ElementProperties {
     fn atomic_number(&self) -> Option<u8>;
@@ -3606,14 +3502,14 @@ pub trait ElementProperties {
     }
     /// The Pauling electronegativity of the element
     /// <https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page)>
-    /// The values are scaled by a factor of 100 to avoid floating point errors
-    /// This means hydrogen has an electronegativity of 100
+    /// The values are scaled by 100, so hydrogen's 2.20 reads 220.
     /// The return type was chosen to be u16 as it is the smallest integer type that can hold all the values
     fn electronegativity(&self) -> Option<u16> {
         self.atomic_number()
             .and_then(|n| ELECTRONEGATIVITIES_PAULING.get(n as usize).copied())?
     }
-    /// The Allen electronegativity of the element
+    /// The Allen electronegativity of the element, scaled by 1000, so
+    /// hydrogen's 2.300 reads 2300.
     /// <https://en.wikipedia.org/wiki/Electronegativities_of_the_elements_(data_page)>
     /// The return type was chosen to be u16 as it is the smallest integer type that can hold all the values
     fn electronegativity_allen(&self) -> Option<u16> {
@@ -3639,10 +3535,8 @@ pub trait ElementProperties {
         })?
     }
     fn isotopes(&self) -> Option<IsotopeIter> {
-        self.atomic_number().map(|n| {
-            let isotopes = ISOTOPES[n as usize];
-            IsotopeIter::new(isotopes)
-        })
+        self.atomic_number()
+            .map(|n| IsotopeIter::new(isotopes_of(n)))
     }
     fn valencies(&self) -> Option<ValencyIter> {
         self.atomic_number().map(|n| {
@@ -3656,29 +3550,26 @@ pub trait ElementProperties {
     }
     /// The MASS NUMBER of the element's most abundant isotope, or `None` for an
     /// element with no stable isotope.
-    ///
-    /// A mass number is a nucleon count, so the nuclide mass has to be rounded
-    /// to it and not truncated: `as u16` cut oxygen's 15.9949 down to 15 and
-    /// fluorine's 18.9984 to 18, and because the mass defect puts almost every
-    /// nuclide just under its integer, that was wrong for 74 of the 84
-    /// elements this can answer for. It happened to be right for hydrogen and
-    /// carbon, which is presumably why it survived.
     fn most_abundant_isotope(&self) -> Option<u16> {
         self.isotopes()
             .and_then(|mut isotopes| isotopes.next())
-            .map(|isotope| isotope.mass.round() as u16)
+            .map(|isotope| isotope.mass_number)
     }
 }
 
+/// A symbol in any capitalisation; [`ElementProperties::atomic_symbol`] gives
+/// it back in the conventional one, and nothing for a symbol that is not an
+/// element's.
 impl ElementProperties for &str {
     fn atomic_number(&self) -> Option<u8> {
         atomic_numbers(self)
     }
     fn atomic_symbol(&self) -> Option<&str> {
-        Some(self)
+        self.atomic_number().map(|n| ATOMIC_SYMBOLS[n as usize])
     }
     fn monoisotopic_mass(&self) -> Option<f64> {
-        atomic_numbers(self).and_then(|n| MONOISOTOPIC_MASSES.get(n as usize).copied())
+        self.atomic_number()
+            .map(|n| MONOISOTOPIC_MASSES[n as usize])
     }
 }
 
@@ -3692,10 +3583,11 @@ impl ElementProperties for u8 {
         }
     }
     fn atomic_symbol(&self) -> Option<&str> {
-        ATOMIC_SYMBOLS.get(*self as usize).copied()
+        self.atomic_number().map(|n| ATOMIC_SYMBOLS[n as usize])
     }
     fn monoisotopic_mass(&self) -> Option<f64> {
-        MONOISOTOPIC_MASSES.get(*self as usize).copied()
+        self.atomic_number()
+            .map(|n| MONOISOTOPIC_MASSES[n as usize])
     }
 }
 
@@ -3708,10 +3600,11 @@ impl ElementProperties for u16 {
         }
     }
     fn atomic_symbol(&self) -> Option<&str> {
-        ATOMIC_SYMBOLS.get(*self as usize).copied()
+        self.atomic_number().map(|n| ATOMIC_SYMBOLS[n as usize])
     }
     fn monoisotopic_mass(&self) -> Option<f64> {
-        MONOISOTOPIC_MASSES.get(*self as usize).copied()
+        self.atomic_number()
+            .map(|n| MONOISOTOPIC_MASSES[n as usize])
     }
 }
 
@@ -3724,10 +3617,11 @@ impl ElementProperties for u32 {
         }
     }
     fn atomic_symbol(&self) -> Option<&str> {
-        ATOMIC_SYMBOLS.get(*self as usize).copied()
+        self.atomic_number().map(|n| ATOMIC_SYMBOLS[n as usize])
     }
     fn monoisotopic_mass(&self) -> Option<f64> {
-        MONOISOTOPIC_MASSES.get(*self as usize).copied()
+        self.atomic_number()
+            .map(|n| MONOISOTOPIC_MASSES[n as usize])
     }
 }
 
@@ -3740,10 +3634,11 @@ impl ElementProperties for u64 {
         }
     }
     fn atomic_symbol(&self) -> Option<&str> {
-        ATOMIC_SYMBOLS.get(*self as usize).copied()
+        self.atomic_number().map(|n| ATOMIC_SYMBOLS[n as usize])
     }
     fn monoisotopic_mass(&self) -> Option<f64> {
-        MONOISOTOPIC_MASSES.get(*self as usize).copied()
+        self.atomic_number()
+            .map(|n| MONOISOTOPIC_MASSES[n as usize])
     }
 }
 
@@ -3850,6 +3745,8 @@ pub const BONDI_VDW_RADII_ANGSTROM: &[(u8, f64)] = &[
 ];
 
 #[cfg(test)]
+// The tables are indexed by atomic number, so the tests walk them that way.
+#[allow(clippy::needless_range_loop)]
 mod tests {
     use super::*;
 
@@ -3870,7 +3767,7 @@ mod tests {
         assert_eq!(ELECTRONEGATIVITIES_ALLEN.len(), ELEMENTS + 1);
         assert_eq!(OXIDATION_STATES.len(), ELEMENTS + 1);
         assert_eq!(OXIDATION_STATES_EXHAUSTIVE.len(), ELEMENTS + 1);
-        assert_eq!(ISOTOPES.len(), ELEMENTS + 1);
+        assert_eq!(ISOTOPE_OFFSETS.len(), ELEMENTS + 2);
     }
 
     /// A symbol has to map back to the atomic number it is stored under.
@@ -3923,13 +3820,13 @@ mod tests {
         }
     }
 
-    /// ISOTOPES is ordered by decreasing abundance, which is the whole reason
+    /// ISOTOPE_TABLE is ordered by decreasing abundance, which is the whole reason
     /// entry 0 can be read as "the most abundant one".
     #[test]
     fn isotopes_are_ordered_by_decreasing_abundance() {
         for atomic_number in 1..=ELEMENTS {
             let mut previous = f64::INFINITY;
-            for isotope in ISOTOPES[atomic_number].iter().flatten() {
+            for isotope in isotopes_of(atomic_number as u8) {
                 assert!(
                     isotope.abundance <= previous,
                     "{} is not ordered by abundance",
@@ -3943,8 +3840,8 @@ mod tests {
     /// An abundance is a fraction, and the fractions of one element cannot add
     /// up to more than the whole.
     ///
-    /// They are allowed to add up to *less*: the table holds at most four
-    /// isotopes and a dozen elements have more than that. What this catches is
+    /// Every natural isotope is in the table, so they add up to one, to the
+    /// precision NIST gives. What this also catches is
     /// a value that is not an abundance at all, which is exactly how thorium
     /// and uranium were broken -- each carried a leading entry whose abundance
     /// field held the element's standard atomic weight, so it sorted ahead of
@@ -3954,7 +3851,7 @@ mod tests {
     fn abundances_are_fractions() {
         for atomic_number in 1..=ELEMENTS {
             let mut total = 0.0;
-            for isotope in ISOTOPES[atomic_number].iter().flatten() {
+            for isotope in isotopes_of(atomic_number as u8) {
                 assert!(
                     isotope.abundance > 0.0 && isotope.abundance <= 1.0,
                     "{} has an abundance of {}, which is not a fraction",
@@ -3964,10 +3861,30 @@ mod tests {
                 total += isotope.abundance;
             }
             assert!(
-                total <= 1.0 + 1e-9,
+                total == 0.0 || (total - 1.0).abs() < 2e-3,
                 "{} abundances sum to {total}",
                 ATOMIC_SYMBOLS[atomic_number]
             );
+        }
+    }
+
+    /// Every natural isotope is there, not the first four.
+    #[test]
+    fn elements_with_many_isotopes_have_all_of_them() {
+        for (atomic_number, count) in [(34, 6), (48, 8), (50, 10), (54, 9), (80, 7)] {
+            assert_eq!(isotopes_of(atomic_number).len(), count, "{atomic_number}");
+        }
+        assert!(isotopes_of(0).is_empty());
+        assert!(isotopes_of(43).is_empty());
+        assert!(isotopes_of(200).is_empty());
+        assert_eq!(34u8.isotopes().unwrap().len(), 6);
+    }
+
+    /// The mass number is the nucleon count the mass rounds to.
+    #[test]
+    fn mass_numbers_match_masses() {
+        for isotope in ISOTOPE_TABLE {
+            assert_eq!(isotope.mass.round() as u16, isotope.mass_number);
         }
     }
 
@@ -3976,7 +3893,7 @@ mod tests {
     #[test]
     fn isotope_masses_are_near_a_whole_number_of_nucleons() {
         for atomic_number in 1..=ELEMENTS {
-            for isotope in ISOTOPES[atomic_number].iter().flatten() {
+            for isotope in isotopes_of(atomic_number as u8) {
                 let nucleons = isotope.mass.round();
                 assert!(
                     (isotope.mass - nucleons).abs() < 0.2,
@@ -3993,7 +3910,7 @@ mod tests {
         }
     }
 
-    /// MONOISOTOPIC_MASSES is derived from ISOTOPES, and has to stay that way.
+    /// MONOISOTOPIC_MASSES is derived from ISOTOPE_TABLE, and has to stay that way.
     ///
     /// This is the invariant that was violated for years: the two were
     /// maintained separately and this one drifted onto each element's lightest
@@ -4001,7 +3918,7 @@ mod tests {
     #[test]
     fn monoisotopic_masses_come_from_the_isotope_table() {
         for atomic_number in 1..=ELEMENTS {
-            if let Some(isotope) = ISOTOPES[atomic_number][0] {
+            if let Some(isotope) = isotopes_of(atomic_number as u8).first() {
                 assert_eq!(
                     MONOISOTOPIC_MASSES[atomic_number], isotope.mass,
                     "{} disagrees with its isotope table entry",
@@ -4086,7 +4003,7 @@ mod tests {
             let Some(weight) = STANDARD_ATOMIC_WEIGHTS[atomic_number] else {
                 continue;
             };
-            if ISOTOPES[atomic_number][0].is_none() {
+            if isotopes_of(atomic_number as u8).is_empty() {
                 continue; // handled exactly by the next test
             }
             let mass = MONOISOTOPIC_MASSES[atomic_number];
@@ -4106,7 +4023,7 @@ mod tests {
     #[test]
     fn unstable_elements_name_one_nuclide_in_both_tables() {
         for atomic_number in 1..=ELEMENTS {
-            if ISOTOPES[atomic_number][0].is_some() {
+            if !isotopes_of(atomic_number as u8).is_empty() {
                 continue;
             }
             let Some(weight) = STANDARD_ATOMIC_WEIGHTS[atomic_number] else {
@@ -4120,5 +4037,46 @@ mod tests {
                 MONOISOTOPIC_MASSES[atomic_number]
             );
         }
+    }
+
+    #[test]
+    fn symbols_come_back_in_their_conventional_case() {
+        assert_eq!("fe".atomic_symbol(), Some("Fe"));
+        assert_eq!("CL".atomic_symbol(), Some("Cl"));
+        assert_eq!("Xx".atomic_symbol(), None);
+        assert_eq!("Xx".monoisotopic_mass(), None);
+    }
+
+    #[test]
+    fn numbers_that_are_not_elements_have_no_properties() {
+        assert_eq!(0u8.atomic_symbol(), None);
+        assert_eq!(0u8.monoisotopic_mass(), None);
+        assert_eq!(119u16.atomic_symbol(), None);
+        assert_eq!(119u32.monoisotopic_mass(), None);
+        assert_eq!(6u64.atomic_symbol(), Some("C"));
+    }
+
+    #[test]
+    fn derived_constants_follow_from_the_defining_ones() {
+        // CODATA 2018 prints these two as exact, cut off after ten digits.
+        assert!((MOLAR_VOLUME_M3_PER_MOL - 22.413_969_54e-3).abs() < 1e-11);
+        assert!((MOLAR_PLANCK_J_S_PER_MOL - 3.990_312_712e-10).abs() < 1e-19);
+        assert!((HARTREE_KCAL_PER_MOL - 627.509_474_063).abs() < 1e-9);
+    }
+
+    #[test]
+    fn scaled_electronegativities_are_not_truncated() {
+        // 2.55 * 100 is 254.99999999999997 in floating point; a table built by
+        // truncating read carbon as 254.
+        assert_eq!(6u8.electronegativity(), Some(255));
+        assert_eq!(8u8.electronegativity(), Some(344));
+        assert_eq!(1u8.electronegativity(), Some(220));
+        assert_eq!(6u8.electronegativity_allen(), Some(2544));
+    }
+
+    #[test]
+    fn lutetium_and_hafnium_radii_are_in_order() {
+        assert_eq!(71u8.covalent_radius(), Some(1.87));
+        assert_eq!(72u8.covalent_radius(), Some(1.75));
     }
 }

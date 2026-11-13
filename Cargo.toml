@@ -1,6 +1,6 @@
 [package]
 name = "chemistry_consts"
-version = "0.3.1"
+version = "0.4.0"
 edition = "2021"
 license = "MIT AND BSD-3-Clause"
 description = "Chemical reference data, physical constants, and molecular model parameters"
