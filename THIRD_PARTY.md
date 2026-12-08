@@ -85,3 +85,11 @@ The cheq licence text:
 > LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
+
+## Promolecular density fits — published parameters
+
+`src/promolecular.rs` holds the 54 fit parameters of the free-atom densities
+of H to Ar from E. R. Johnson et al., J. Am. Chem. Soc. 132, 6498 (2010),
+with the values as they appear in NCIPLOT's `src_nciplot_4.0/props.f90`.
+Only the published numbers are reproduced; no NCIPLOT code is included.
+NCIPLOT itself is distributed under the GNU GPL, version 3 or later.

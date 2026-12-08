@@ -10,6 +10,8 @@ mod charge_params;
 pub mod crippen;
 pub mod mmff;
 pub mod polar_surface;
+pub mod promolecular;
+pub mod slater;
 pub mod uff;
 pub use charge_params::*;
 
