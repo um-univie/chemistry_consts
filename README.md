@@ -11,7 +11,7 @@ is required.
 
 ```toml
 [dependencies]
-chemistry_consts = "0.3"
+chemistry_consts = "0.4"
 ```
 
 ## Two ways in
@@ -205,6 +205,11 @@ their values. See [THIRD_PARTY.md](THIRD_PARTY.md) for attribution and licences.
   Allen; elements 95–102 from Huheey, Keiter and Keiter
 - Oxidation states: Wikipedia's list, in both a common and an exhaustive form
 - Valencies and Gasteiger parameters: RDKit
+- Slater's rules (`slater`): [Slater, *Phys. Rev.* 1930](https://doi.org/10.1103/PhysRev.36.57)
+- Free-atom densities of H to Ar (`promolecular`): three-exponential fits to
+  Hartree–Fock densities from [Johnson et al., *J. Am. Chem. Soc.* 2010](https://doi.org/10.1021/ja100936w),
+  as tabulated in NCIPLOT; they target the valence region and integrate to
+  0.80–1.36 times Z
 
 ## Testing
 
